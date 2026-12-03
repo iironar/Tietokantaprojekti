@@ -1,6 +1,12 @@
+## About the repository
+
+This application is supposed to be auction for vehicles created for another course, now repurposed to showcase cybersecurity flaws for cybersecurity part VII
+
 ## Installation and Setup
 
-Before installing the application, make sure you have installed python 3
+Before installing the application, make sure you have installed Python 3
+
+This project uses SQLite, which is included in Python 3
 
 ### 1. Clone the repository
 
@@ -25,7 +31,7 @@ python3 -m venv venv
 
 **Windows:**
 
-```powershell
+```
 py -m venv venv
 ```
 
@@ -37,13 +43,7 @@ py -m venv venv
 source venv/bin/activate
 ```
 
-**Windows (PowerShell):**
-
-```powershell
-venv\Scripts\Activate.ps1
-```
-
-**Windows (CMD):**
+**Windows:**
 
 ```cmd
 venv\Scripts\activate.bat
