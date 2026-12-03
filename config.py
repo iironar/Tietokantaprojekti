@@ -5,6 +5,7 @@ secret_key = "18fd24bf6a2ad4dac04a33963db1c42f"
 
 
 #This can be fixed by generating secret key file that has random secret key in it that isnt shared in github.
+#This means adding .flask_secret_key to .gitignore list
 #from pathlib import Path
 #import secrets
 
