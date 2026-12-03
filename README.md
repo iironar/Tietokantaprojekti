@@ -31,7 +31,7 @@ python3 -m venv venv
 
 **Windows:**
 
-```powershell
+```
 py -m venv venv
 ```
 
@@ -43,13 +43,7 @@ py -m venv venv
 source venv/bin/activate
 ```
 
-**Windows (PowerShell):**
-
-```powershell
-venv\Scripts\Activate.ps1
-```
-
-**Windows (CMD):**
+**Windows:**
 
 ```cmd
 venv\Scripts\activate.bat
