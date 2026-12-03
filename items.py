@@ -121,12 +121,25 @@ def remove_item(item_id):
  
 
 def find_items(query):
-    sql = """SELECT id,title
-             FROM items
-             WHERE title LIKE ? OR description LIKE ?
-             ORDER BY id DESC"""  
-    like = "%" + query + "%"
-    return db.query(sql, [like,like])
+
+    #Find items query that has sql injection vulnerability
+    #User input is directly inserted into the SQL query.
+    sql = f"""SELECT id,title
+              FROM items
+              WHERE title LIKE '%{query}%'
+                OR description LIKE '%{query}%'
+              ORDER BY id DESC"""
+
+    return db.query(sql)
+
+#This version is safe and doesnt insert input directly as query
+#def find_items(query):
+#    sql = """SELECT id,title
+#             FROM items
+#             WHERE title LIKE ? OR description LIKE ?
+#             ORDER BY id DESC"""  
+#    like = "%" + query + "%"
+#    return db.query(sql, [like,like])
 
 def get_classes(item_id):
     sql = "SELECT title, value FROM item_classes WHERE item_id = ?"

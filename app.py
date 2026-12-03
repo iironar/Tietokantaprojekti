@@ -63,13 +63,13 @@ def show_item(item_id):
     if not item:
         not_found()
     classes = items.get_classes(item_id)
-    vaihteisto = items.get_specific_class(item_id, 'vaihteisto')
-    tyyppi = items.get_specific_class(item_id, 'tyyppi')
+    transmission = items.get_specific_class(item_id, 'Transmission')
+    type = items.get_specific_class(item_id, 'Type')
     bids = items.get_bids(item_id)
     minimum_bid = items.get_minimum_bid(item_id)
     images = items.get_images(item_id)
-    return render_template("show_item.html", item=item, classes=classes, bids=bids, minimum_bid = minimum_bid, vaihteisto = vaihteisto,
-                           tyyppi = tyyppi, images=images)
+    return render_template("show_item.html", item=item, classes=classes, bids=bids, minimum_bid = minimum_bid, transmission = transmission,
+                           type = type, images=images)
 
 @app.route("/image/<int:image_id>")
 def show_image(image_id):
@@ -209,10 +209,13 @@ def update_item():
     
     item_id = request.form["item_id"]
     item = items.get_item(item_id)
-    if item["user_id"] != session["user_id"]:
-        forbidden_access()
     if not item:
         not_found()
+
+    # this update does not verify item ownership before updating item through edit page.
+    # Can be fixed by running a check:
+    #if item["user_id"] != session["user_id"]:
+    #    forbidden_access()
         
     title = request.form["title"]
     if not title or len(title) > 60:
@@ -246,8 +249,12 @@ def edit_item(item_id):
     
     if not item:
         not_found()
-    if item["user_id"] != session["user_id"]:
-        forbidden_access()
+
+    # Any logged-in user can open another owner's edit form for an item
+    # because the code is missing any sort of check for it.
+    # This can be fixed by checking ownership of an item:
+    #if item["user_id"] != session["user_id"]:
+    #     forbidden_access()
     
     all_classes = items.get_all_classes()
     classes = {}
@@ -301,6 +308,10 @@ def login():
             session["csrf_token"] = secrets.token_hex(16)
             return redirect("/")
         else:
+            
+            # Failed login attempts are not being shown in server terminal at all.
+            # This can be fixed by printing failed login attempts with sufficient background information to server terminal.
+            # app.logger.warning("Failed login attempt from username=%r from address: %s",username,request.remote_addr)
             flash("ERROR: Username or password is wrong")
             return redirect("/login")
 
@@ -332,6 +343,12 @@ def create():
     if password1 != password2:
         flash("ERROR: passwords do not match")
         return redirect("/register")
+    
+# At the moment registration can be done with any password that is not empty
+# This can be fixed by setting a rule of minimum password length that is accepted    
+    #if len(password1) < 15:
+       #flash("ERROR: Password must be at least 15 characters long")
+       #return redirect("/register")
 
     try:
         users.create_user(username, password1)
